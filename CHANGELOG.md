@@ -3,7 +3,7 @@
 ## [0.3.299](https://github.com/UKGovernmentBEIS/inspect_ai/compare/0.3.298...0.3.299) (2026-12-27)
 
 
-### ⚠ BREAKING CHANGES
+### Breaking Changes
 
 * Calling `grouped()` with a metric declared with `@metric(scores="unreduced")` now raises a `ValueError` at that call, before the eval runs. Before this change, `grouped()` passed such a metric the epoch-reduced scores instead of the per-epoch scores it declares, so its grouped values were not what the metric defines whenever a run had more than one epoch. With one epoch the two inputs are the same, and those runs now raise as well. The built-in `frequency()` is one such metric, and `grouped(frequency())` already failed under `eval()` with a `TypeError` before this change. For a custom metric, there are two ways to migrate. Remove `scores="unreduced"` if epoch-reduced scores are what the metric needs, noting that this also changes its input wherever it is used without `grouped()`. Otherwise, move the grouping into the metric itself: an unreduced metric receives every epoch's `SampleScore`, each with its `sample_metadata`, so it can split the scores by the group key and compute one value per group.
 * `eval_retry()` and `inspect score` (without `--scorer`) now refuse a log whose saved MCP config has redacted credentials; run the eval again with the credentials, use an eval set, or pass the scorer again. `TASK_IDENTIFIER_VERSION` is now 6, so an eval-set directory written earlier by a task with such a config no longer matches, as #6875 accepted for `GenerateConfig` arguments. Tasks without one keep their version 5 identifier. Two tasks in one eval set that differ only in a redacted MCP credential are now the same task.
