@@ -1,3 +1,7 @@
+> **이 저장소는 트림 포크입니다.** 원본 [UKGovernmentBEIS/inspect_ai](https://github.com/UKGovernmentBEIS/inspect_ai)(MIT, LICENSE 유지)에서 로컬에서 실제로 쓰는 src/inspect_ai/만 남겼습니다. inspect-ai 0.3.298 고정, 외부 전송 차단 런처(기본 mockllm 오프라인, 텔레메트리 환경변수 스크럽)로만 실행하고 log viewer serve·docker sandbox는 쓰지 않으며 공개·소규모 평가 세트만 투입합니다. 아래 원본 README의 설치 안내는 따르지 않습니다. 상세는 [ADOPTION.md](ADOPTION.md) 참조. (2026-12-28 적용)
+
+---
+
 [<img width="295" src="https://inspect.aisi.org.uk/images/aisi-logo.svg" />](https://aisi.gov.uk/)
 
 Welcome to Inspect, a framework for large language model evaluations created by the [UK AI Security Institute](https://aisi.gov.uk/).
